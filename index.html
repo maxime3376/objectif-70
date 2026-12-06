@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b24"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Objectif 70">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Objectif 70</title>
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#172b24;--muted:#6b7771;--accent:#2f7256;--soft:#e5eee8;--line:#e4e9e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
+header{background:linear-gradient(135deg,#172b24,#315c47);color:white;padding:25px 19px 22px;border-radius:0 0 25px 25px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.72;font-weight:700}h1{font-size:28px;margin:6px 0}header p{margin:0;color:#dce8df;font-size:13px}
+main{max-width:760px;margin:auto;padding:16px}.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 8px}.tabs b{font-size:20px;font-weight:500}.tabs .active{color:var(--accent);font-weight:800}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--card);border-radius:17px;padding:15px;box-shadow:0 6px 24px rgba(23,43,36,.07);margin-bottom:12px}
+.metric small,.muted,.note{color:var(--muted)}.metric strong{display:block;font-size:24px;margin-top:5px}.metric span{font-size:12px;color:var(--muted)}
+.section-title{font-size:17px;margin:19px 2px 10px;font-weight:800}.progress{height:9px;background:#e8ede9;border-radius:20px;overflow:hidden;margin:10px 0 5px}.progress i{display:block;height:100%;background:var(--accent);border-radius:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.hero-number{font-size:36px;font-weight:850}
+button.primary{background:var(--accent);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:750}
+button.secondary{background:var(--soft);color:var(--ink);border:0;border-radius:11px;padding:10px 12px;font-weight:700}
+button.danger{background:#f8e9e3;color:#8e3f24;border:0;border-radius:10px;padding:9px 12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;margin-top:5px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:10px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.workout{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}.workout.done{background:#f0f6f1;border-color:#c8ddce}
+.checkline{display:flex;align-items:center;gap:10px}.checkline input{width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.exercise{font-size:13px;color:var(--muted);line-height:1.6;margin-top:7px}.pill{display:inline-block;background:var(--soft);color:var(--accent);padding:5px 8px;border-radius:20px;font-size:11px;font-weight:800}
+canvas{width:100%;height:190px;display:block}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px}
+.note{font-size:12px;line-height:1.5}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+@media(min-width:620px){main{padding:22px}}
+</style></head>
+<body>
+<header><div class="eyebrow">Ton accompagnement · 12 semaines</div><h1>Objectif 70</h1><p>Remise en forme, force et progression durable.</p></header>
+<main>
+<section id="dashboard" class="page active">
+ <div class="card"><div class="row"><div><div class="eyebrow" style="color:var(--muted)">Ton poids actuel</div><div class="hero-number"><span id="currentWeight">76,0</span> <small style="font-size:15px">kg</small></div></div><span class="pill">Cible : 70 kg</span></div><div class="progress"><i id="weightProgress" style="width:0%"></i></div><div class="row muted" style="font-size:12px"><span id="weightLeft">6 kg à perdre</span><span id="weightStart">Départ : 76 kg</span></div></div>
+ <div class="grid"><div class="card metric"><small>Semaine en cours</small><strong id="weekNum">1 / 12</strong><span>du programme</span></div><div class="card metric"><small>Séances cochées</small><strong id="sessionCount">0</strong><span>sur 84 activités</span></div><div class="card metric"><small>Dernier poids</small><strong id="lastWeight">76 kg</strong><span>Dernière mesure</span></div><div class="card metric"><small>Régularité</small><strong id="completion">0 %</strong><span>des activités cochées</span></div></div>
+ <div class="section-title">Cette semaine</div><div class="card" id="weekSummary"></div>
+ <div class="section-title">Prochaine séance</div><div class="card"><div class="row"><div><b id="nextTitle">Lundi · Haut du corps</b><div class="muted" style="font-size:12px;margin-top:4px">10 à 15 minutes · sans matériel</div></div><button class="primary" onclick="showPage('training')">Voir</button></div></div>
+ <p class="note">Tes données restent enregistrées sur cet appareil. Fais régulièrement une sauvegarde dans l’onglet Suivi.</p>
+</section>
+<section id="training" class="page">
+ <div class="section-title" style="margin-top:4px">Programme de 12 semaines</div><div class="card"><label>Afficher la semaine<select id="weekSelect" onchange="renderTraining()"></select></label><div class="row"><b id="trainingWeekTitle">Semaine 1</b><span class="pill">3 séances principales</span></div><p class="note">Garde 2 à 3 répétitions en réserve et prends 30 à 45 secondes de repos. Si ton travail a été éprouvant, remplace la séance par du repos.</p></div><div id="workoutList"></div>
+ <div class="card"><b>Progression</b><p class="note">Semaines 1–4 : technique et régularité. Semaines 5–8 : ajoute quelques répétitions ou 5 à 10 secondes de gainage. Semaines 9–12 : consolide sans aller à l’échec.</p></div>
+</section>
+<section id="tracking" class="page">
+ <div class="section-title" style="margin-top:4px">Suivi & bilans</div>
+ <div class="card"><b>Enregistrer ton poids</b><div class="formgrid"><label>Poids (kg)<input id="weightInput" type="number" step=".1" min="30" max="250" placeholder="ex. 75,4"></label><label>Date<input id="weightDate" type="date"></label></div><button class="primary" onclick="addWeight()">Enregistrer le poids</button></div>
+ <div class="card"><b>Tests physiques</b><div class="formgrid"><label>Pompes<input id="pushInput" type="number" min="0" placeholder="répétitions"></label><label>Gainage<input id="plankInput" type="number" min="0" placeholder="secondes"></label><label>Squats<input id="squatInput" type="number" min="0" placeholder="répétitions"></label><label>Souffle<select id="breathInput"><option>Bon</option><option>Moyen</option><option>Difficile</option></select></label></div><label>Notes<textarea id="testNote" rows="2" placeholder="Énergie, douleurs, facilité…"></textarea></label><button class="primary" onclick="addTest()">Enregistrer le bilan</button><p class="note">Bilan initial : plus de 15 pompes, plus de 60 secondes de gainage, plus de 30 squats, souffle bon. Saisis tes résultats exacts aux prochains tests.</p></div>
+ <div class="card"><b>Évolution du poids</b><canvas id="weightChart" width="600" height="220"></canvas><div id="weightHistory"></div></div>
+ <div class="card"><b>Historique des tests</b><div id="testHistory" class="empty">Aucun bilan.</div></div>
+ <div class="card"><b>Fatigue & récupération</b><div class="formgrid"><label>Fatigue<select id="fatigue"><option value="1">1 · Très en forme</option><option value="2">2 · Bonne</option><option value="3" selected>3 · Moyenne</option><option value="4">4 · Fatigué</option><option value="5">5 · Épuisé</option></select></label><label>Récupération<select id="recovery"><option>Bonne</option><option>Moyenne</option><option>Difficile</option></select></label></div><label>Notes<textarea id="recoveryNote" rows="2" placeholder="Sommeil, charge de travail, digestion…"></textarea></label><button class="secondary" onclick="saveRecovery()">Enregistrer</button></div>
+ <div class="card"><b>Sauvegarde des données</b><p class="note">Exporte un fichier pour conserver tes mesures et séances. Tu pourras le réimporter plus tard.</p><div class="row" style="flex-wrap:wrap"><button class="secondary" onclick="exportData()">Exporter</button><label style="margin:0">Importer<input type="file" accept="application/json" onchange="importData(event)"></label></div></div>
+</section>
+<section id="settings" class="page">
+ <div class="section-title" style="margin-top:4px">Paramètres</div><div class="card"><b>Ton point de départ</b><div class="formgrid"><label>Poids de départ<input id="startWeight" type="number" step=".1"></label><label>Objectif de poids<input id="goalWeight" type="number" step=".1"></label><label>Date de début<input id="startDate" type="date"></label></div><button class="primary" onclick="saveSettings()">Enregistrer</button></div>
+ <div class="card"><b>Conseils importants</b><p class="note">• Trois séances de renforcement par semaine suffisent pour progresser avec un travail déjà actif.<br>• Le cardio est facultatif : adapte-le à ta fatigue.<br>• Arrête un mouvement en cas de douleur au genou.<br>• Avec une RCH en rémission, conserve une alimentation variée et adaptée à ta tolérance. En cas de poussée ou de symptômes inhabituels, mets l’objectif de perte de poids en pause et demande conseil à ton équipe soignante.</p></div>
+ <div class="card"><b>Réinitialiser</b><p class="note">Efface toutes les données enregistrées localement.</p><button class="danger" onclick="resetData()">Tout effacer</button></div>
+</section>
+</main>
+<nav class="tabs"><button class="active" data-page="dashboard" onclick="showPage('dashboard')"><b>⌂</b>Accueil</button><button data-page="training" onclick="showPage('training')"><b>▣</b>Séances</button><button data-page="tracking" onclick="showPage('tracking')"><b>⌁</b>Suivi</button><button data-page="settings" onclick="showPage('settings')"><b>⚙</b>Réglages</button></nav>
+<script>
+const KEY='objectif70-data-v1',today=()=>new Date().toISOString().slice(0,10),fmt=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:1});
+const fresh=()=>({settings:{startWeight:76,goalWeight:70,startDate:today()},weights:[{date:today(),value:76}],tests:[{date:today(),push:'>15',plank:'>60',squat:'>30',breath:'Bon',note:'Bilan initial'}],completed:{},recoveries:[]});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){data=fresh()}
+const plan=[
+{day:'Lundi · Haut du corps',type:'Force',items:['Pompes : 3 × 8 à 12','Superman : 3 × 12','Gainage : 3 × 30 à 45 secondes']},
+{day:'Mardi · Mobilité',type:'Récupération',items:['Mobilité des hanches : 2 min','Rotations douces du dos : 2 min','Étirements doux des jambes : 3 à 5 min']},
+{day:'Mercredi · Jambes',type:'Force',items:['Squats : 3 × 12 à 15','Pont fessier : 3 × 15','Fentes arrière : 2 × 8 par jambe si confortables','Montées sur pointes : 2 × 20']},
+{day:'Jeudi · Cardio léger',type:'Optionnel',items:['Marche rapide ou cardio sans saut : 10 à 12 min','Intensité modérée ; repos si journée éprouvante']},
+{day:'Vendredi · Corps complet',type:'Force',items:['Pompes : 3 × 8 à 12','Squats : 3 × 15','Bird-dog : 2 × 10 par côté','Gainage : 3 × 30 à 45 secondes']},
+{day:'Samedi · Activité douce',type:'Optionnel',items:['Marche tranquille 10 à 20 min ou mobilité selon ton énergie']},
+{day:'Dimanche · Repos',type:'Récupération',items:['Repos complet et récupération']}];
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function weekIndex(){let s=new Date(data.settings.startDate+'T12:00:00');return Math.max(0,Math.min(11,Math.floor((new Date()-s)/604800000)))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='tracking')drawChart();scrollTo(0,0)}
+function renderDashboard(){let wi=weekIndex(),ws=[...data.weights].sort((a,b)=>a.date.localeCompare(b.date)),last=ws.at(-1)?.value??data.settings.startWeight,start=+data.settings.startWeight,goal=+data.settings.goalWeight,total=84,done=Object.keys(data.completed).length;
+document.getElementById('currentWeight').textContent=fmt(last);document.getElementById('lastWeight').textContent=fmt(last)+' kg';document.getElementById('weightLeft').textContent=fmt(Math.max(0,last-goal))+' kg à perdre';document.getElementById('weightStart').textContent='Départ : '+fmt(start)+' kg';document.getElementById('weightProgress').style.width=Math.max(0,Math.min(100,(start-last)/(start-goal)*100))+'%';document.getElementById('weekNum').textContent=(wi+1)+' / 12';document.getElementById('sessionCount').textContent=done;document.getElementById('completion').textContent=Math.round(done/total*100)+' %';
+let wd=0;for(let d=0;d<7;d++)if(data.completed[wi+'-'+d])wd++;document.getElementById('weekSummary').innerHTML=`<div class="row"><b>Semaine ${wi+1}</b><span class="pill">${wd}/7 activités</span></div><div class="progress"><i style="width:${wd/7*100}%"></i></div><div class="note">Priorité : 3 séances de renforcement. Mobilité et cardio selon ta récupération.</div>`;document.getElementById('nextTitle').textContent=plan.find((p,i)=>!data.completed[wi+'-'+i])?.day||'Semaine terminée · Bravo !'}
+function renderTraining(){let s=document.getElementById('weekSelect');if(!s.options.length)for(let i=1;i<=12;i++)s.add(new Option('Semaine '+i,i-1));let w=Number(s.value||weekIndex());document.getElementById('trainingWeekTitle').textContent='Semaine '+(w+1);document.getElementById('workoutList').innerHTML=plan.map((p,i)=>{let key=w+'-'+i,done=!!data.completed[key];return `<div class="workout ${done?'done':''}"><div class="row"><div class="checkline"><input type="checkbox" ${done?'checked':''} onchange="toggleWorkout(${w},${i},this.checked)"><b>${p.day}</b></div><span class="pill">${p.type}</span></div><div class="exercise">${p.items.map(x=>'• '+x).join('<br>')}</div></div>`}).join('')}
+function toggleWorkout(w,d,v){if(v)data.completed[w+'-'+d]={date:today()};else delete data.completed[w+'-'+d];persist()}
+function addWeight(){let v=+document.getElementById('weightInput').value,date=document.getElementById('weightDate').value||today();if(!v||v<30||v>250)return alert('Entre un poids valide.');data.weights=data.weights.filter(x=>x.date!==date);data.weights.push({date,value:v});data.weights.sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('weightInput').value='';persist()}
+function addTest(){data.tests.push({date:today(),push:document.getElementById('pushInput').value||'—',plank:document.getElementById('plankInput').value||'—',squat:document.getElementById('squatInput').value||'—',breath:document.getElementById('breathInput').value,note:document.getElementById('testNote').value});['pushInput','plankInput','squatInput','testNote'].forEach(id=>document.getElementById(id).value='');persist()}
+function saveRecovery(){data.recoveries.push({date:today(),fatigue:document.getElementById('fatigue').value,recovery:document.getElementById('recovery').value,note:document.getElementById('recoveryNote').value});document.getElementById('recoveryNote').value='';persist();alert('Sensations enregistrées.')}
+function renderTracking(){document.getElementById('weightDate').value=today();let ws=[...data.weights].sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('weightHistory').innerHTML=ws.length?'<table><tr><th>Date</th><th>Poids</th></tr>'+ws.slice(0,10).map(x=>`<tr><td>${new Date(x.date+'T12:00:00').toLocaleDateString('fr-FR')}</td><td><b>${fmt(x.value)} kg</b></td></tr>`).join('')+'</table>':'<div class="empty">Aucune mesure.</div>';let ts=[...data.tests].reverse();document.getElementById('testHistory').innerHTML=ts.length?'<table><tr><th>Date</th><th>Pompes</th><th>Gainage</th><th>Squats</th><th>Souffle</th></tr>'+ts.map(x=>`<tr><td>${new Date(x.date+'T12:00:00').toLocaleDateString('fr-FR')}</td><td>${x.push}</td><td>${x.plank}s</td><td>${x.squat}</td><td>${x.breath}</td></tr>`).join('')+'</table>':'Aucun bilan.';drawChart()}
+function drawChart(){let c=document.getElementById('weightChart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height,arr=[...data.weights].sort((a,b)=>a.date.localeCompare(b.date));ctx.clearRect(0,0,w,h);if(!arr.length){ctx.fillStyle='#6b7771';ctx.fillText('Ajoute tes premières mesures',20,90);return}let vals=arr.map(x=>x.value),min=Math.min(...vals,+data.settings.goalWeight)-1,max=Math.max(...vals,+data.settings.startWeight)+1,x=i=>30+(arr.length===1?0:i*(w-60)/(arr.length-1)),y=v=>h-25-(v-min)*(h-55)/(max-min||1);ctx.strokeStyle='#e4e9e5';for(let i=0;i<4;i++){let yy=25+i*(h-55)/3;ctx.beginPath();ctx.moveTo(25,yy);ctx.lineTo(w-15,yy);ctx.stroke()}ctx.strokeStyle='#2f7256';ctx.lineWidth=4;ctx.beginPath();arr.forEach((a,i)=>i?ctx.lineTo(x(i),y(a.value)):ctx.moveTo(x(i),y(a.value)));ctx.stroke();arr.forEach((a,i)=>{ctx.fillStyle='#2f7256';ctx.beginPath();ctx.arc(x(i),y(a.value),5,0,Math.PI*2);ctx.fill()});ctx.fillStyle='#6b7771';ctx.font='12px sans-serif';ctx.fillText(fmt(max)+' kg',3,20);ctx.fillText(fmt(min)+' kg',3,h-5)}
+function renderSettings(){document.getElementById('startWeight').value=data.settings.startWeight;document.getElementById('goalWeight').value=data.settings.goalWeight;document.getElementById('startDate').value=data.settings.startDate}
+function saveSettings(){let s=+document.getElementById('startWeight').value,g=+document.getElementById('goalWeight').value,d=document.getElementById('startDate').value;if(!s||!g||!d)return alert('Vérifie les champs.');data.settings={startWeight:s,goalWeight:g,startDate:d};persist();alert('Paramètres enregistrés.')}
+function exportData(){let b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='objectif70-sauvegarde-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.settings||!x.weights||!x.completed)throw 0;data=x;persist();alert('Sauvegarde importée.')}catch(err){alert('Fichier invalide.')}};r.readAsText(f)}
+function resetData(){if(confirm('Effacer toutes tes données ?')){data=fresh();persist()}}
+function renderAll(){renderDashboard();renderTraining();renderTracking();renderSettings()}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});renderAll();
+</script></body></html>
